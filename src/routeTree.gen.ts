@@ -15,8 +15,15 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAdminRouteImport } from './routes/app.admin'
+import { Route as AppAgentsRouteImport } from './routes/app.agents'
+import { Route as AppAnalyticsRouteImport } from './routes/app.analytics'
+import { Route as AppCasesRouteImport } from './routes/app.cases'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppMatchesRouteImport } from './routes/app.matches'
+import { Route as AppNgoRouteImport } from './routes/app.ngo'
 import { Route as AppRequestRouteImport } from './routes/app.request'
+import { Route as AppVolunteersRouteImport } from './routes/app.volunteers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -48,14 +55,49 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgentsRoute = AppAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCasesRoute = AppCasesRouteImport.update({
+  id: '/cases',
+  path: '/cases',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMatchesRoute = AppMatchesRouteImport.update({
+  id: '/matches',
+  path: '/matches',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNgoRoute = AppNgoRouteImport.update({
+  id: '/ngo',
+  path: '/ngo',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRequestRoute = AppRequestRouteImport.update({
   id: '/request',
   path: '/request',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVolunteersRoute = AppVolunteersRouteImport.update({
+  id: '/volunteers',
+  path: '/volunteers',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -65,8 +107,15 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/admin': typeof AppAdminRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/cases': typeof AppCasesRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/matches': typeof AppMatchesRoute
+  '/app/ngo': typeof AppNgoRoute
   '/app/request': typeof AppRequestRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,8 +123,15 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/admin': typeof AppAdminRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/cases': typeof AppCasesRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/matches': typeof AppMatchesRoute
+  '/app/ngo': typeof AppNgoRoute
   '/app/request': typeof AppRequestRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
@@ -85,8 +141,15 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/app/admin': typeof AppAdminRoute
+  '/app/agents': typeof AppAgentsRoute
+  '/app/analytics': typeof AppAnalyticsRoute
+  '/app/cases': typeof AppCasesRoute
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/matches': typeof AppMatchesRoute
+  '/app/ngo': typeof AppNgoRoute
   '/app/request': typeof AppRequestRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
@@ -97,8 +160,15 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/app/admin'
+    | '/app/agents'
+    | '/app/analytics'
+    | '/app/cases'
     | '/app/dashboard'
+    | '/app/matches'
+    | '/app/ngo'
     | '/app/request'
+    | '/app/volunteers'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -106,8 +176,15 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/app/admin'
+    | '/app/agents'
+    | '/app/analytics'
+    | '/app/cases'
     | '/app/dashboard'
+    | '/app/matches'
+    | '/app/ngo'
     | '/app/request'
+    | '/app/volunteers'
     | '/app'
   id:
     | '__root__'
@@ -116,8 +193,15 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/app/admin'
+    | '/app/agents'
+    | '/app/analytics'
+    | '/app/cases'
     | '/app/dashboard'
+    | '/app/matches'
+    | '/app/ngo'
     | '/app/request'
+    | '/app/volunteers'
     | '/app/'
   fileRoutesById: FileRoutesById
 }
@@ -173,11 +257,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin': {
+      id: '/app/admin'
+      path: '/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/agents': {
+      id: '/app/agents'
+      path: '/agents'
+      fullPath: '/app/agents'
+      preLoaderRoute: typeof AppAgentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/analytics': {
+      id: '/app/analytics'
+      path: '/analytics'
+      fullPath: '/app/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cases': {
+      id: '/app/cases'
+      path: '/cases'
+      fullPath: '/app/cases'
+      preLoaderRoute: typeof AppCasesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/dashboard': {
       id: '/app/dashboard'
       path: '/dashboard'
       fullPath: '/app/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/matches': {
+      id: '/app/matches'
+      path: '/matches'
+      fullPath: '/app/matches'
+      preLoaderRoute: typeof AppMatchesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ngo': {
+      id: '/app/ngo'
+      path: '/ngo'
+      fullPath: '/app/ngo'
+      preLoaderRoute: typeof AppNgoRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/request': {
@@ -187,18 +313,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRequestRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/volunteers': {
+      id: '/app/volunteers'
+      path: '/volunteers'
+      fullPath: '/app/volunteers'
+      preLoaderRoute: typeof AppVolunteersRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppAdminRoute: typeof AppAdminRoute
+  AppAgentsRoute: typeof AppAgentsRoute
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
+  AppCasesRoute: typeof AppCasesRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppMatchesRoute: typeof AppMatchesRoute
+  AppNgoRoute: typeof AppNgoRoute
   AppRequestRoute: typeof AppRequestRoute
+  AppVolunteersRoute: typeof AppVolunteersRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAdminRoute: AppAdminRoute,
+  AppAgentsRoute: AppAgentsRoute,
+  AppAnalyticsRoute: AppAnalyticsRoute,
+  AppCasesRoute: AppCasesRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppMatchesRoute: AppMatchesRoute,
+  AppNgoRoute: AppNgoRoute,
   AppRequestRoute: AppRequestRoute,
+  AppVolunteersRoute: AppVolunteersRoute,
   AppIndexRoute: AppIndexRoute,
 }
 
