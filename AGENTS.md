@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Demo state lives in an in-memory store (`src/lib/store.ts`) seeded from `src/lib/data.ts`; swap for Lovable Cloud when persistence/auth is needed — keeps the hackathon demo backend-free.
+- AI agents in `src/lib/agents.ts` are deterministic, clearly labelled simulations exposed as pure functions — so real model-backed agents can replace them one by one.
