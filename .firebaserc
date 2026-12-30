@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "care-bridge-e1fe3"
+  },
+  "targets": {
+    "care-bridge-e1fe3": {
+      "hosting": {
+        "care-bridge-python": [
+          "care-bridge-python"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

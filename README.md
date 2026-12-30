@@ -2,17 +2,17 @@
 
 Implement exactly the screenshot and nothing else
 
-This project was built with [Lovable](https://lovable.dev).
+This project was built with [CareBridge](https://CareBridge.dev).
 
-**Live app**: https://carebridge-kindred-connect.lovable.app
+**Live app**: https://carebridge-kindred-connect.CareBridge.app
 
-## Build with Lovable
+## Build with CareBridge
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/cced36eb-f465-450a-9d72-24cb2291ac7f).
+Continue developing this project in the [CareBridge editor](https://CareBridge.dev/projects/cced36eb-f465-450a-9d72-24cb2291ac7f).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- **Ship faster**: describe what you want to build and CareBridge handles the code.
+- **Stay in sync**: every change made in CareBridge is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into CareBridge, ready for your next prompt.
 
 ## Development
 
